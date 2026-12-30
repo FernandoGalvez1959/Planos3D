@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi habitación 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#20242c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Habitación 3D">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#20242c;color:#f2f2f2;font:16px system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button,select{background:#353b47;border:0;border-radius:10px;padding:9px 10px;min-height:42px}
+header{display:flex;gap:6px;padding:8px;align-items:center}
+header select{flex:1;min-width:0}
+header button.on{background:#e7a93b;color:#111;font-weight:700}
+#stage{flex:1;position:relative;min-height:0}
+#three,#plan{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#three canvas{display:block;width:100%;height:100%;touch-action:none}
+#status{padding:7px 12px;font-size:14px;background:#2a2f39}
+#status.bad{background:#6b2420}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+nav button{flex:1;font-size:14px;white-space:nowrap}
+#selname{width:100%;font-weight:700;font-size:14px}
+.primary{background:#e7a93b;color:#111;font-weight:700}
+.danger{background:#6b2420}
+dialog{width:min(94vw,460px);max-height:85dvh;margin:auto;border:0;border-radius:16px;background:#262b34;color:#f2f2f2;padding:0}
+dialog::backdrop{background:#0009}
+.head{position:sticky;top:0;background:#262b34;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;z-index:1}
+#dlgbody{display:flex;flex-direction:column;gap:10px;padding:0 14px 16px}
+#dlgbody p{font-size:13px;opacity:.8}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+input,label select{background:#1b1f26;border:1px solid #4a5160;border-radius:8px;padding:8px;width:55%}
+input[type=color]{height:42px;padding:3px}
+fieldset{border:1px solid #4a5160;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{text-align:left;border-left:8px solid;display:flex;flex-direction:column}
+.grid small{opacity:.7}
+#toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#000d;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;font-size:14px;z-index:9}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <select id="rooms" aria-label="Habitación"></select>
+  <button id="v3d" class="on">3D</button>
+  <button id="v2d">Plano</button>
+  <button id="undo" aria-label="Deshacer">↶</button>
+</header>
+<main id="stage"><div id="three"></div><canvas id="plan" hidden></canvas></main>
+<div id="status"></div>
+<nav id="mainbar">
+  <button id="add" class="primary">＋ Mueble</button>
+  <button id="room">📐 Medidas</button>
+  <button id="openings">🚪 Huecos</button>
+  <button id="more">⋯ Más</button>
+</nav>
+<nav id="selbar" hidden>
+  <div id="selname"></div>
+  <button id="rot90">⟳ 90°</button>
+  <button id="rot15">⟳ 15°</button>
+  <button id="edit">✏️ Editar</button>
+  <button id="dup">⧉ Copiar</button>
+  <button id="del" class="danger">🗑</button>
+  <button id="done" class="primary">✓</button>
+</nav>
+<dialog id="dlg"><div class="head"><b id="dlgtitle"></b><button id="close">✕</button></div><div id="dlgbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+MI HABITACIÓN 3D — cómo publicarla en GitHub Pages (desde la web, sin instalar nada)
+
+1. En github.com crea un repositorio nuevo, público (por ejemplo: habitacion3d).
+2. Pulsa "uploading an existing file" y arrastra todos los archivos de esta carpeta.
+3. Pulsa "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch" > rama main, carpeta /(root) > Save.
+5. Espera unos minutos y abre en el móvil https://TU-USUARIO.github.io/habitacion3d/
+6. Android (Chrome): menú ⋮ > "Instalar aplicación" o "Añadir a pantalla de inicio".
+   iPhone (Safari): Compartir > "Añadir a pantalla de inicio".
+
+Los datos se guardan solo en tu móvil. Usa "Más > Guardar copia de seguridad" de vez en cuando.
+La app incluye la librería three.js (licencia MIT).
