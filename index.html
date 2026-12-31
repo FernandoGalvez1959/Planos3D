@@ -27,6 +27,12 @@ header button.on{background:#e7a93b;color:#111;font-weight:700}
 #status.bad{background:#6b2420}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
 nav button{flex:1;font-size:14px;white-space:nowrap}
+#planbar{padding-bottom:0}
+.frame{position:relative;align-self:center;max-width:100%;overflow:hidden;line-height:0;flex:none;touch-action:none}
+.frame img{display:block;max-width:100%;max-height:45dvh;-webkit-user-drag:none}
+.crop{position:absolute;border:2px solid #e7a93b;box-shadow:0 0 0 999px #0006}
+.crop span{position:absolute;width:40px;height:40px;border-radius:50%;background:#e7a93bcc;border:3px solid #fff;touch-action:none}
+.crop .tl{left:-4px;top:-4px}.crop .br{right:-4px;bottom:-4px}
 #selname{width:100%;font-weight:700;font-size:14px}
 .primary{background:#e7a93b;color:#111;font-weight:700}
 .danger{background:#6b2420}
@@ -55,6 +61,11 @@ fieldset{border:1px solid #4a5160;border-radius:10px;padding:10px;display:flex;f
 </header>
 <main id="stage"><div id="three"></div><canvas id="plan" hidden></canvas></main>
 <div id="status"></div>
+<nav id="planbar" hidden>
+  <button id="upload">📤 Subir plano</button>
+  <button id="measure">📏 Añadir medida</button>
+  <button id="adjust" hidden>🖼 Ajustar</button>
+</nav>
 <nav id="mainbar">
   <button id="add" class="primary">＋ Mueble</button>
   <button id="room">📐 Medidas</button>
